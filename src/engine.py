@@ -442,7 +442,7 @@ class Video:
                 self.frame(c, fi / fps, captions)
                 surf.makeImageSnapshot().save(f'{self.outdir}/frame-{fi:05d}.png', skia.kPNG)
             return
-        ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(fps),
+        ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', ('rgba' if surf.imageInfo().colorType() == skia.kRGBA_8888_ColorType else 'bgra'), '-s', f'{W}x{H}', '-r', str(fps),
                                '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', vid_tmp], stdin=subprocess.PIPE)
         for fi in frames:
             self.frame(c, fi / fps, captions)

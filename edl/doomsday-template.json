@@ -1,0 +1,23 @@
+{"name": "chakra-01-doomsday-doc", "accent": "#3dff8b", "music": [84, 55.0, "trap", 4],
+ "lines": [
+  {"id": "d1-00", "text": "Robert Downey Jr. vuelve a Marvel. Pero esta vez, de malo.", "keys": ["downey", "malo."], "title": "DOCTOR\\nDOOM",
+   "shots": "1) strongest Doctor Doom reveal (masked, green hood) from a Doomsday trailer; 2) Tony Stark / RDJ face (Iron Man or Endgame)", "clips": []},
+  {"id": "d1-01", "text": "El Doctor Doom quiere entrar en todos los universos. Y tú no entras ni en uno.", "keys": ["entrar", "universos.", "uno."],
+   "shots": "multiverse / portals / worlds colliding in the sky / incursion imagery, 2 quick shots", "clips": []},
+  {"id": "d1-02", "text": "Teoría uno. En toda la peli, nunca le veremos la cara.", "keys": ["teoría", "nunca", "cara."], "tag": "TEORÍA #1",
+   "shots": "close-ups of Doom's mask / hooded silhouette, no face", "clips": []},
+  {"id": "d1-03", "text": "Porque si se quita la máscara, todos verán a Tony Stark. Y eso lo rompe todo.", "keys": ["máscara,", "tony", "stark.", "rompe"],
+   "shots": "1) Doom mask; 2) Tony Stark close-up (Endgame/Iron Man); 3) something breaking/exploding", "clips": []},
+  {"id": "d1-04", "text": "Teoría dos. Doom perdió a su mujer y a su hijo cuando su mundo chocó con otro.", "keys": ["teoría", "mujer", "hijo", "chocó"], "tag": "TEORÍA #2",
+   "shots": "planet/second Earth in the sky, destruction, Doom alone", "clips": []},
+  {"id": "d1-05", "text": "Y en el tráiler, Steve Rogers tiene justo eso. A Peggy, y un hijo adolescente.", "keys": ["steve", "peggy,", "hijo"],
+   "shots": "Steve Rogers with Peggy and their teenage son (Doomsday trailer); Steve & Peggy dance (Endgame) if available", "clips": []},
+  {"id": "d1-06", "text": "Por eso muchos creen que Doom se los va a llevar.", "keys": ["llevar."],
+   "shots": "Doom menacing shot right after the family shot", "clips": []},
+  {"id": "d1-07", "text": "Y la más oscura. Thor contra Doom, uno contra uno. Y Doom ni se despeina.", "keys": ["oscura.", "thor", "despeina."], "tag": "LA MÁS OSCURA",
+   "shots": "Thor fighting Doom, lightning, Doom unfazed; 3 fast cuts", "clips": []},
+  {"id": "d1-08", "text": "Se estrena el 18 de diciembre. El mismo día que Dune 3.", "keys": ["18", "mismo", "dune"], "date": "18.12.2026",
+   "shots": "the Avengers: Doomsday title card / big epic team shot", "clips": []},
+  {"id": "d1-09", "text": "¿Thor sobrevive? Comenta sí o no. Y sígueme, que lo siguiente es Dune.", "keys": ["thor", "sí", "no.", "dune."],
+   "shots": "Thor close-up, then heroes assembling", "clips": []}
+ ]}
