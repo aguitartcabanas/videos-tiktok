@@ -26,14 +26,15 @@ LEAD, PAD = .10, .18
 
 
 def seg_encode(src, t, dur, x, mode, out):
+    nf = round(dur * FPS); pad = 'tpad=stop_mode=clone:stop_duration=1'
     if mode == 'fit':
         vf = (f"split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.15[bg];"
               f"[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2")
-        args = ['-filter_complex', f"[0:v]{vf},fps=30,format=yuv420p[v]", '-map', '[v]']
+        args = ['-filter_complex', f"[0:v]{vf},fps=30,{pad},format=yuv420p[v]", '-map', '[v]']
     else:
-        vf = f"scale=-2:1920,crop=1080:1920:(iw-1080)*{x}:0,fps=30,format=yuv420p"
+        vf = f"scale=-2:1920,crop=1080:1920:(iw-1080)*{x}:0,fps=30,{pad},format=yuv420p"
         args = ['-vf', vf]
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{t:.3f}', '-i', src, '-t', f'{dur:.3f}', '-an'] + args +
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{t:.3f}', '-t', f'{dur:.3f}', '-i', src, '-an'] + args + ['-frames:v', str(nf)] +
                    ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-r', '30', out], check=True)
 
 
@@ -63,7 +64,7 @@ def build(edl_path, clips_dir, voice_dir, outdir=None, preview=False):
     lst = []
     for i, s in enumerate(segs):
         f = f'{tmp}/seg{i:03d}.mp4'
-        n = round(s['dur'] * FPS) / FPS
+        n = (round((s['start'] + s['dur']) * FPS) - round(s['start'] * FPS)) / FPS  # cumulative rounding: no drift
         seg_encode(os.path.join(clips_dir, s['src']), s['t'], n, s.get('x', .5), s.get('mode', 'fill'), f)
         lst.append(f"file '{f}'")
     open(f'{tmp}/list.txt', 'w').write('\n'.join(lst))
@@ -177,8 +178,9 @@ def build(edl_path, clips_dir, voice_dir, outdir=None, preview=False):
     m = music[:n] if len(music) >= n else np.pad(music, (0, n - len(music)))
     end = int(total * SR); fade = np.ones(n); fo = int(1.0 * SR); fade[end - fo:end] = np.linspace(1, 0, fo); fade[end:] = 0
     mix += m * duck * .5 * fade
-    for i, s in enumerate(segs):
-        if i: add(sfx_whoosh(.3, i), max(0, s['start'] - .12), .35)
+    if E.get('whoosh', False):  # off by default: Albert hates the air pass on every cut
+        for i, s in enumerate(segs):
+            if i: add(sfx_whoosh(.3, i), max(0, s['start'] - .12), .35)
     for L in lines:
         if L.get('tag') or L.get('title'): add(sfx_impact(.6, 50), L['start'] + .05, .6)
     mix += voice
