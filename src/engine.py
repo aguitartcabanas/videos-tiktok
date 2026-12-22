@@ -524,14 +524,19 @@ class Video:
 
 # ---------------------------------------------------------------- generic builder
 def make(name, lines, scenes, bg_fn, accent, cap_cols, music_args, voice_dir, extra=None, sfx_fn=None,
-         cap_y=1600, cap_size=84, preview=False, outdir=None, button=None, whoosh=False):
+         cap_y=1600, cap_size=84, preview=False, outdir=None, button=None, whoosh=False, tempo=1.0):
     """lines: [(id, text, keywords)], scenes: [dict(fn=, bg=, enter=, shakes=[...], **kw)]"""
     outdir = outdir or os.environ.get('OUTDIR', '/mnt/project-files/mr-chakra')
     out = '/tmp/prev-' + name if preview else f'{outdir}/{name}'
     extra = extra or {}
     t = 0.0; scs = []; caps = []; sfx = []; voice = []
+    tempo = float(os.environ.get('TEMPO', tempo))
     for i, ((lid, txt, keys), sc) in enumerate(zip(lines, scenes)):
         p = os.path.join(voice_dir, lid + '.wav') if voice_dir else ''
+        if p and os.path.exists(p) and abs(tempo - 1) > 1e-3:  # speed the voice up (retention), pitch kept
+            q = f'/tmp/{name}-{lid}-t{tempo:.2f}.wav'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', p, '-filter:a', f'atempo={tempo}', '-ar', str(SR), '-ac', '1', q], check=True)
+            p = q
         vd = wav_dur(p) if p and os.path.exists(p) else len(txt.split()) / 2.7
         lead = .12; dur = lead + vd + .22 + extra.get(lid, 0)
         sc = dict(sc); sc.update(start=t, dur=dur, vd=vd, idx=i)

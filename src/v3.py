@@ -228,6 +228,13 @@ def legs(c, x, y, s, t, run=0.0):
 
 # ---------------------------------------------------------------- scenes
 def s_hook(c, lt, d, t):
+    if lt < .55:  # cold open: a chancla flies straight at the camera
+        k = e_in(lt / .55)
+        c.drawRect(skia.Rect.MakeWH(W, H), paint(hexc('1a0306')))
+        star_burst(c, W / 2, 860, 300 + 900 * k, 14, alpha(RED, .5), rot=lt * 3)
+        chancla(c, W / 2, 860, .4 + 3.2 * k, rot=lt * 700, glow=1)
+        text(c, "SI TU MADRE TE DICE...", W / 2, 360, 84, WHT, stroke=12, stroke_col=hexc('111111'))
+        return
     dish_pile(c, 800, 1140, .95, t, n=15, wobble=1.4)
     mama(c, 330, 640, .95, t, expr='angry', arm='point', talk=voice_level(t) if lt < d * .45 else 0)
     bubble(c, 520, 280, "¡FRIEGA LOS PLATOS!", 64, k=e_back(prog(lt, .1, .3)))
@@ -395,4 +402,4 @@ SCENES = [
 ]
 
 if __name__ == '__main__':
-    run('chakra-03-madre-platos', LINES, SCENES, bg, VIOLET, [GOLD, VIOLET_L, hexc('3dff8b')], (100, 65.0, 'synth', 3), cap_y=1760)
+    run('chakra-03-madre-platos', LINES, SCENES, bg, VIOLET, [GOLD, VIOLET_L, hexc('3dff8b')], (100, 65.0, 'synth', 3), cap_y=1760, tempo=1.1)
