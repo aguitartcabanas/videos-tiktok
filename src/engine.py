@@ -524,7 +524,7 @@ class Video:
 
 # ---------------------------------------------------------------- generic builder
 def make(name, lines, scenes, bg_fn, accent, cap_cols, music_args, voice_dir, extra=None, sfx_fn=None,
-         cap_y=1600, cap_size=84, preview=False, outdir=None, button=None):
+         cap_y=1600, cap_size=84, preview=False, outdir=None, button=None, whoosh=False):
     """lines: [(id, text, keywords)], scenes: [dict(fn=, bg=, enter=, shakes=[...], **kw)]"""
     outdir = outdir or os.environ.get('OUTDIR', '/mnt/project-files/mr-chakra')
     out = '/tmp/prev-' + name if preview else f'{outdir}/{name}'
@@ -538,7 +538,7 @@ def make(name, lines, scenes, bg_fn, accent, cap_cols, music_args, voice_dir, ex
         scs.append(sc)
         caps.append(Caption(txt, t + lead, vd, cap_cols[i % len(cap_cols)], keywords=keys, y=sc.get('cap_y', cap_y), size=cap_size))
         voice.append((p, t + lead))
-        sfx.append((sfx_whoosh(.35, i + hash(name) % 50), max(0, t - .15), .5))
+        if whoosh: sfx.append((sfx_whoosh(.35, i + hash(name) % 50), max(0, t - .15), .5))  # off by default (Albert)
         for st in sc.get('shakes', []):
             sfx.append((sfx_impact(.5, 55 + 10 * (i % 3)), t + st, .7))
         t += dur
